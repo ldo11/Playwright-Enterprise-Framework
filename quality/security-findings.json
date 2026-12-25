@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.1",
+  "project": "Playwright-Enterprise-Framework",
+  "tools_run": ["manual", "stride"],
+  "findings": [
+    {
+      "id": "SEC-001",
+      "title": "Committed runtime mock token store file in demo API",
+      "severity": "medium",
+      "source_tool": "manual",
+      "rule_id": "committed-runtime-token-file",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021",
+      "file": "TestProduct/API/token.json",
+      "evidence": "32 runtime demo token entries committed in repository (values intentionally redacted).",
+      "exploitability": "low",
+      "remediation": "Untrack TestProduct/API/token.json and API *.log files, add to .gitignore, and initialize empty store at runtime.",
+      "status": "baseline",
+      "triage_reason": "Mock local demo API tokens only; advisory cleanup flagged for owner.",
+      "review_by": "2027-03-31",
+      "req_ids": ["REQ-003"]
+    },
+    {
+      "id": "SEC-002",
+      "title": "Pytest specs lack [REQ-###][TC-###] trace markers for automated JUnit mapping",
+      "severity": "low",
+      "source_tool": "manual",
+      "rule_id": "missing-trace-markers",
+      "cwe": "CWE-778",
+      "owasp": "A09:2021",
+      "file": "PlayWrightTest/tests/test_api_auth.py",
+      "evidence": "Tests use descriptive function names without @pytest.mark.trace property hook yet.",
+      "exploitability": "low",
+      "remediation": "Adopt adapter-pytest.md conftest.py hook to enable automatic JUnit -> matrix mapping and flaky flip-rate tracking.",
+      "status": "baseline",
+      "triage_reason": "Follow-up enhancement; baseline traceability documented in quality/test-cases.json.",
+      "review_by": "2027-03-31",
+      "req_ids": ["REQ-002"]
+    }
+  ]
+}
