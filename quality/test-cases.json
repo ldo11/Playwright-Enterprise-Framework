@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "title": "API health check and authenticated UI greeting smoke checks",
+      "req_ids": ["REQ-001"],
+      "req_versions": { "REQ-001": 1 },
+      "level": "system",
+      "test_type": "functional",
+      "technique": "use-case",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "PlayWrightTest/tests/test_smoke.py",
+      "steps": ["Run test_api_health and test_ui_login_greeting"],
+      "expected_result": "API healthy and logged-in greeting visible"
+    },
+    {
+      "id": "TC-002",
+      "title": "API login succeeds with valid creds and rejects missing/invalid creds",
+      "req_ids": ["REQ-002"],
+      "req_versions": { "REQ-002": 1 },
+      "level": "integration",
+      "test_type": "security",
+      "technique": "equivalence-partitioning",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "PlayWrightTest/tests/test_api_auth.py",
+      "steps": ["Run test_login_success, test_login_missing_fields, test_login_invalid_credentials"],
+      "expected_result": "Valid login succeeds; invalid/missing rejected"
+    },
+    {
+      "id": "TC-003",
+      "title": "Bypass UI login via API storageState fixture",
+      "req_ids": ["REQ-002"],
+      "req_versions": { "REQ-002": 1 },
+      "level": "system",
+      "test_type": "functional",
+      "technique": "use-case",
+      "risk_priority": "P1",
+      "automation_status": "automated",
+      "automation_ref": "PlayWrightTest/tests/test_login_bypass.py",
+      "steps": ["Run test_login_bypass"],
+      "expected_result": "Session enters authenticated UI without login form interaction"
+    },
+    {
+      "id": "TC-004",
+      "title": "Token status/invalidation flow and rejection of missing/invalid JWTs",
+      "req_ids": ["REQ-003"],
+      "req_versions": { "REQ-003": 1 },
+      "level": "integration",
+      "test_type": "security",
+      "technique": "state-transition",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "PlayWrightTest/tests/test_token_management.py",
+      "steps": ["Run test_token_status_and_invalidate_flow, test_invalid_jwt_rejected, test_missing_token_rejected"],
+      "expected_result": "Invalidated, malformed, and missing tokens rejected"
+    },
+    {
+      "id": "TC-005",
+      "title": "Client CRUD happy path and nonexistent ID error handling",
+      "req_ids": ["REQ-004"],
+      "req_versions": { "REQ-004": 1 },
+      "level": "integration",
+      "test_type": "functional",
+      "technique": "use-case",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "PlayWrightTest/tests/test_api_clients_crud.py",
+      "steps": ["Run test_api_clients_crud.py, test_api_crud.py, and nonexistent ID tests in test_api_extended.py"],
+      "expected_result": "CRUD operations succeed and nonexistent IDs fail cleanly"
+    },
+    {
+      "id": "TC-006",
+      "title": "Client field validation boundaries (chars, numbers, length, sex, underage)",
+      "req_ids": ["REQ-005"],
+      "req_versions": { "REQ-005": 1 },
+      "level": "integration",
+      "test_type": "functional",
+      "technique": "boundary-value-analysis",
+      "risk_priority": "P0",
+      "automation_status": "automated",
+      "automation_ref": "PlayWrightTest/tests/test_api_validation.py",
+      "steps": ["Run all 8 validation tests in test_api_validation.py"],
+      "expected_result": "Every invalid input partition rejected on create and update"
+    },
+    {
+      "id": "TC-007",
+      "title": "End-to-end Angular UI client CRUD, delete cancel/confirm, and form validations",
+      "req_ids": ["REQ-006"],
+      "req_versions": { "REQ-006": 1 },
+      "level": "system",
+      "test_type": "functional",
+      "technique": "use-case",
+      "risk_priority": "P1",
+      "automation_status": "automated",
+      "automation_ref": "PlayWrightTest/tests/test_testproduct_ui.py",
+      "steps": ["Run all 10 UI tests in test_testproduct_ui.py"],
+      "expected_result": "Dashboard, CRUD, confirm/cancel delete, direct URL, and validations succeed"
+    }
+  ]
+}

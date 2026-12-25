@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "project": "Playwright-Enterprise-Framework",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Expose API health check endpoint and verify UI greeting smoke flow",
+      "type": "functional",
+      "description": "TestProduct API responds healthy on GET /api/health and Angular UI renders logged-in greeting using pre-authenticated storageState.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "API and Angular UI are running", "when": "Smoke tests run", "then": "GET /api/health returns healthy status and authenticated UI displays greeting" }
+      ],
+      "owner": "ldo11",
+      "source": "PlayWrightTest/tests/test_smoke.py",
+      "version": 1,
+      "inferred": true,
+      "tags": ["smoke", "health"]
+    },
+    {
+      "id": "REQ-002",
+      "title": "Authenticate users via API login and support parallel-safe storageState bypass",
+      "type": "nfr",
+      "nfr_category": "security",
+      "description": "API login succeeds for valid credentials, rejects missing/invalid credentials, and injects per-worker storageState to bypass slow UI login safely.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "Missing or invalid credentials", "when": "POST /login executes", "then": "Returns error status without issuing a valid token" },
+        { "given": "Valid credentials", "when": "auth_page fixture runs", "then": "Browser context enters authenticated dashboard directly without UI login" }
+      ],
+      "owner": "ldo11",
+      "source": "PlayWrightTest/tests/test_api_auth.py",
+      "version": 1,
+      "inferred": true,
+      "tags": ["auth", "storage-state"]
+    },
+    {
+      "id": "REQ-003",
+      "title": "Manage token status, invalidation, and reject missing or invalid JWTs",
+      "type": "nfr",
+      "nfr_category": "security",
+      "description": "Protected endpoints reject missing or invalid tokens and allow token status inspection and invalidation.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "A missing, invalid, or invalidated token", "when": "Protected client endpoint is requested", "then": "Request is rejected with HTTP 401/403" }
+      ],
+      "owner": "ldo11",
+      "source": "PlayWrightTest/tests/test_token_management.py",
+      "version": 1,
+      "depends_on": ["REQ-002"],
+      "inferred": true,
+      "tags": ["tokens", "security"]
+    },
+    {
+      "id": "REQ-004",
+      "title": "Support Client CRUD operations via API with nonexistent-ID error handling",
+      "type": "functional",
+      "description": "Authenticated clients can create, read, update, and delete client records through the API; reading or deleting nonexistent IDs returns 404.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "Authenticated API context", "when": "CRUD sequence runs on a valid client payload", "then": "All operations persist and clean up cleanly" },
+        { "given": "Nonexistent client ID", "when": "GET or DELETE is sent", "then": "API returns 404 error" }
+      ],
+      "owner": "ldo11",
+      "source": "PlayWrightTest/tests/test_api_clients_crud.py",
+      "version": 1,
+      "depends_on": ["REQ-002"],
+      "inferred": true,
+      "tags": ["api", "crud"]
+    },
+    {
+      "id": "REQ-005",
+      "title": "Enforce server-side validation on client fields (names, length, sex, age, required fields)",
+      "type": "functional",
+      "description": "API rejects missing fields, special chars/numbers in names, over-length names, invalid sex enum values, and underage DOBs on create and update.",
+      "status": "implemented",
+      "priority": "Must",
+      "acceptance_criteria": [
+        { "given": "Invalid client field values", "when": "POST or PUT client endpoint executes", "then": "API rejects payload with validation error and persists no invalid data" }
+      ],
+      "owner": "ldo11",
+      "source": "PlayWrightTest/tests/test_api_validation.py",
+      "version": 1,
+      "depends_on": ["REQ-004"],
+      "inferred": true,
+      "tags": ["validation", "bva"]
+    },
+    {
+      "id": "REQ-006",
+      "title": "Manage clients end-to-end through Angular UI using Page Object Model",
+      "type": "functional",
+      "description": "Authenticated UI users can view dashboard, create, view details (including direct URL), update, delete (confirm & cancel), and trigger form validation errors.",
+      "status": "implemented",
+      "priority": "Should",
+      "acceptance_criteria": [
+        { "given": "Pre-authenticated Angular UI session", "when": "User executes create/view/update/delete-confirm/delete-cancel flows", "then": "UI state and backend records remain consistent" }
+      ],
+      "owner": "ldo11",
+      "source": "PlayWrightTest/tests/test_testproduct_ui.py",
+      "version": 1,
+      "depends_on": ["REQ-002", "REQ-004"],
+      "inferred": true,
+      "tags": ["ui", "pom"]
+    }
+  ]
+}

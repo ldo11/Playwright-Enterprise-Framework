@@ -205,3 +205,19 @@ The project includes a pre-configured GitHub Actions workflow located in `.githu
 2. Click on the latest workflow run.
 3. Scroll down to the **Artifacts** section.
 4. Download **playwright-report** to view the detailed HTML test report.
+
+---
+
+## Quality & Traceability (`Quality-app-skill`)
+
+This repository applies [`Quality-app-skill`](https://github.com/ldo11/Quality-app-skill) under [`quality/`](quality/):
+
+- **Requirements**: [`quality/requirements.json`](quality/requirements.json) (6 inferred functional/NFR requirements).
+- **Test Cases**: [`quality/test-cases.json`](quality/test-cases.json) (7 mapped Pytest/Playwright test groups, zero orphans).
+- **Design Review (Read-Only)**: [`quality/design-review-report.md`](quality/design-review-report.md).
+- **Traceability Matrix**: [`quality/traceability-matrix.html`](quality/traceability-matrix.html).
+- **CI Workflow**: [`.github/workflows/test.yml`](.github/workflows/test.yml) modernized to Python 3.12 / Node 20 with minimal `permissions`, JUnit XML output, and matrix artifact upload.
+
+## License
+
+MIT © 2026 [ldo11](LICENSE)
